@@ -1,0 +1,31 @@
+<h1>Détail de <%= @restaurant.name %></h1>
+
+<p class="text-decoration-underline fw-bold">Category : </p><p> <%= @restaurant.category %></p>
+<p class="text-decoration-underline fw-bold">Address :</p><p> <%= @restaurant.address %></p>
+<p class="text-decoration-underline fw-bold">phone_number :</p><p> <%= @restaurant.phone_number %></p>
+
+<div class="card w-75 mx-auto mb-5">
+
+<p class=" bg-primary bg-opacity-25 text-decoration-underline">Liste des avis : </p>
+<ul class="list-group">
+  <% @restaurant.reviews.each do |review| %>
+    <li class="list-group-item"><%= review.content %>
+
+    <% nb_rate_good  = review.rating.to_i %>
+    <% nb_rate_bad = 5 - review.rating.to_i %>
+    <% if nb_rate_good == 5 %>
+    <% 5.times do %> <i class="fa-solid fa-star"></i>
+    <% end %>
+    <% else %>
+    <% nb_rate_good.times do %><i class="fa-solid fa-star"></i><% end %><% nb_rate_bad.times do %><i class="fa-regular fa-star"></i><% end %>
+    <% end %>
+    </li>
+  <% end %>
+</ul>
+</div>
+
+<%= render "shared/formReview", restaurant: @restaurant, review: @review %>
+
+<%#= link_to  "Déposer un avis" , new_restaurant_review_path(@restaurant), class:"btn btn-secondary" %>
+<br><br>
+<%= link_to " back", restaurants_path, class:"fa-regular fa-circle-left link-underline link-underline-opacity-0 mx-1 my-3" %>
